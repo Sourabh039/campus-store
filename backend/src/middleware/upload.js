@@ -1,6 +1,7 @@
 // Photo upload middleware (uses the multer library).
 // The phone sends photos as "multipart/form-data" (not JSON). Multer reads that,
-// saves each photo into backend/uploads/products/, and gives us:
+// saves each photo into backend/uploads/products/ (utils/storage.js may then move it
+// to Cloudinary), and gives us:
 //   req.files -> the saved photos     req.body -> the normal text fields
 const fs = require('fs');
 const path = require('path');
@@ -57,20 +58,7 @@ function uploadProductImages(req, res, next) {
   });
 }
 
-// Deletes saved photos again (used when the rest of the form is invalid).
-function removeUploadedFiles(files = []) {
-  for (const file of files) {
-    fs.unlink(file.path, () => {}); // ignore "already gone"
-  }
-}
-
-// Deletes stored photos by their database path ("/uploads/products/abc.jpg").
-// path.basename keeps only "abc.jpg", so a bad path can never reach other folders.
-function removeProductImageFiles(imageUrls = []) {
-  for (const url of imageUrls) {
-    fs.unlink(path.join(PRODUCT_DIR, path.basename(url)), () => {});
-  }
-}
+// (Storing photos in the cloud and deleting them is done by utils/storage.js.)
 
 // ---- Profile photo (FR-2.1): ONE photo in the form field "photo", saved in uploads/profiles/ ----
 const PROFILE_DIR = path.join(__dirname, '..', '..', 'uploads', 'profiles');
@@ -104,18 +92,4 @@ function uploadProfilePhoto(req, res, next) {
   });
 }
 
-// Deletes an old profile photo ("/uploads/profiles/abc.jpg").
-function removeProfilePhotoFile(url) {
-  if (url && url.startsWith('/uploads/profiles/')) {
-    fs.unlink(path.join(PROFILE_DIR, path.basename(url)), () => {});
-  }
-}
-
-module.exports = {
-  uploadProductImages,
-  removeUploadedFiles,
-  removeProductImageFiles,
-  uploadProfilePhoto,
-  removeProfilePhotoFile,
-  MAX_PHOTOS,
-};
+module.exports = { uploadProductImages, uploadProfilePhoto, MAX_PHOTOS };

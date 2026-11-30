@@ -1,6 +1,6 @@
 // User controller: the code for /api/users/... requests.
 const pool = require('../config/db');
-const { removeUploadedFiles, removeProfilePhotoFile } = require('../middleware/upload');
+const { storeImage, deleteImages, discardUploads } = require('../utils/storage');
 const { TOKEN_PATTERN } = require('../utils/push');
 
 const PHONE_PATTERN = /^[0-9]{10}$/; // same rule as Register
@@ -54,17 +54,17 @@ async function updateMe(req, res, next) {
 
 // FR-2.1 Change my profile photo.  POST /api/users/me/photo  (multipart, field "photo")
 async function uploadMyPhoto(req, res, next) {
+  let url = null;
   try {
     if (!req.file) return res.status(400).json({ message: 'Choose a photo first' });
     const old = req.user.profile_image;
-    await pool.query('UPDATE users SET profile_image = ? WHERE user_id = ?', [
-      `/uploads/profiles/${req.file.filename}`,
-      req.user.user_id,
-    ]);
-    removeProfilePhotoFile(old); // the old photo file is no longer needed
+    url = await storeImage(req.file, 'profiles'); // Cloudinary, or uploads/ on the laptop
+    await pool.query('UPDATE users SET profile_image = ? WHERE user_id = ?', [url, req.user.user_id]);
+    deleteImages([old]); // the old photo is no longer needed
     return res.json({ message: 'Photo updated', user: await loadOwnProfile(req.user.user_id) });
   } catch (err) {
-    removeUploadedFiles([req.file].filter(Boolean));
+    if (url) deleteImages([url]);
+    else discardUploads([req.file]);
     return next(err);
   }
 }
@@ -73,7 +73,7 @@ async function uploadMyPhoto(req, res, next) {
 async function removeMyPhoto(req, res, next) {
   try {
     await pool.query('UPDATE users SET profile_image = NULL WHERE user_id = ?', [req.user.user_id]);
-    removeProfilePhotoFile(req.user.profile_image);
+    deleteImages([req.user.profile_image]);
     return res.json({ message: 'Photo removed', user: await loadOwnProfile(req.user.user_id) });
   } catch (err) {
     return next(err);

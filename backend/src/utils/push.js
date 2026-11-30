@@ -44,6 +44,8 @@ async function sendPush(userId, title, body, data = {}) {
       await pool.query('UPDATE users SET push_token = NULL WHERE user_id = ? AND push_token = ?', [userId, token]);
     } else if (ticket && ticket.status === 'error') {
       console.error(`Push to user ${userId} failed: ${ticket.message}`);
+    } else {
+      console.log(`Push sent to user ${userId}: "${shorten(title, 30)}"`);
     }
   } catch (err) {
     console.error(`Push to user ${userId} failed: ${err.message}`);

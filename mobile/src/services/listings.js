@@ -2,18 +2,26 @@
 // Photos can't go in JSON, so we send "multipart/form-data": text fields + files.
 import api from './api';
 
+// Android bug: a form field with EMPTY text ("") makes the whole upload fail with a
+// network error ("Can't reach the server"). So empty fields are simply left out;
+// the server treats a missing field as empty.
+function appendIfFilled(data, name, value) {
+  if (value !== undefined && value !== null && String(value) !== '') data.append(name, String(value));
+}
+
 function buildFormData(form) {
   const data = new FormData();
-  data.append('title', form.title.trim());
-  data.append('description', form.description.trim());
-  data.append('price', form.price);
-  data.append('category_id', String(form.categoryId));
-  data.append('item_condition', form.condition);
+  appendIfFilled(data, 'title', form.title.trim());
+  appendIfFilled(data, 'description', form.description.trim()); // optional, often empty
+  appendIfFilled(data, 'price', form.price);
+  appendIfFilled(data, 'category_id', form.categoryId);
+  appendIfFilled(data, 'item_condition', form.condition);
   data.append('is_negotiable', form.negotiable ? 'true' : 'false');
 
   // Photos already on the server have an image_id: tell the server to keep them (in this order).
+  // Empty (all photos replaced) = field left out = keep none.
   const keepIds = form.photos.filter((p) => p.image_id).map((p) => p.image_id);
-  data.append('keep_image_ids', keepIds.join(','));
+  appendIfFilled(data, 'keep_image_ids', keepIds.join(','));
 
   // New photos are uploaded as files. React Native reads each file from its uri.
   for (const photo of form.photos.filter((p) => !p.image_id)) {

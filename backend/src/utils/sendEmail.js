@@ -1,11 +1,48 @@
 // Sends the 6-digit code to a user by email (FR-1.2 sign-up, FR-1.5 password reset).
 //
-// With the SMTP_... settings in backend/.env it sends a real email (nodemailer + Gmail).
-// Without them, or if sending fails, it PRINTS the code in the server terminal instead,
-// so you can always continue while developing.
+// Three ways, tried in this order (settings in backend/.env):
+//   1. BREVO_API_KEY set  -> Brevo's web API (HTTPS). Works on every host, including
+//                            Railway / Render, which block normal email (SMTP) on cheap plans.
+//   2. SMTP_USER set      -> Gmail SMTP with nodemailer. Fine on your laptop.
+//   3. neither            -> PRINTS the code in the server terminal.
+// If sending fails, the code is printed too, so nobody is ever stuck.
 const nodemailer = require('nodemailer');
 
 const OTP_MINUTES = 10;
+const BREVO_URL = 'https://api.brevo.com/v3/smtp/email';
+
+// MAIL_FROM = 'Campus Store <you@gmail.com>'  ->  { name: 'Campus Store', email: 'you@gmail.com' }
+function senderFromEnv() {
+  const from = process.env.MAIL_FROM || '';
+  const match = /^\s*(.*?)\s*<([^>]+)>\s*$/.exec(from);
+  if (match) return { name: match[1] || 'Campus Store', email: match[2].trim() };
+  return { name: 'Campus Store', email: from.trim() || process.env.SMTP_USER || '' };
+}
+
+// Brevo: one POST request. The sender email must be verified in Brevo (Senders page).
+async function sendWithBrevo(toEmail, { subject, html }) {
+  const res = await fetch(BREVO_URL, {
+    method: 'POST',
+    headers: {
+      'api-key': process.env.BREVO_API_KEY,
+      'content-type': 'application/json',
+      accept: 'application/json',
+    },
+    body: JSON.stringify({
+      sender: senderFromEnv(),
+      to: [{ email: toEmail }],
+      subject,
+      htmlContent: html, // Brevo takes ONE body type per email: we send the designed (HTML) one
+    }),
+    signal: AbortSignal.timeout(10000), // give up after 10 s
+  });
+  if (res.status !== 201) {
+    const data = await res.json().catch(() => ({}));
+    const err = new Error(data.message || `Brevo answered ${res.status}`);
+    err.code = data.code || `HTTP_${res.status}`;
+    throw err;
+  }
+}
 
 // The "transporter" is nodemailer's connection to the mail server. Made once, then reused.
 let transporter = null;
@@ -74,25 +111,35 @@ function printCode(toEmail, code, purpose) {
 
 // purpose: 'verify' (new account) or 'reset' (forgot password)
 async function sendOtpEmail(toEmail, code, purpose = 'verify') {
-  if (!emailIsConfigured()) {
+  const useBrevo = Boolean(process.env.BREVO_API_KEY);
+  if (!useBrevo && !emailIsConfigured()) {
     printCode(toEmail, code, purpose); // no email settings yet: terminal only
     return;
   }
+  const what = purpose === 'reset' ? 'reset' : 'verification';
   try {
     const { subject, text, html } = buildOtpEmail(code, purpose);
-    await getTransporter().sendMail({
-      from: process.env.MAIL_FROM || process.env.SMTP_USER,
-      to: toEmail,
-      subject,
-      text,
-      html,
-    });
-    console.log(`Email with a ${purpose === 'reset' ? 'reset' : 'verification'} code sent to ${toEmail}`);
+    if (useBrevo) {
+      await sendWithBrevo(toEmail, { subject, html });
+      console.log(`Email with a ${what} code sent to ${toEmail} (Brevo)`);
+    } else {
+      await getTransporter().sendMail({
+        from: process.env.MAIL_FROM || process.env.SMTP_USER,
+        to: toEmail,
+        subject,
+        text,
+        html,
+      });
+      console.log(`Email with a ${what} code sent to ${toEmail} (Gmail SMTP)`);
+    }
   } catch (err) {
-    // Wrong password, no internet, Gmail limit... Don't leave the user stuck: print the code.
-    console.error(`Could not send the email (${err.code || err.message}). Check SMTP_USER / SMTP_PASS in .env.`);
+    // Wrong key, sender not verified, no internet... Don't leave the user stuck: print the code.
+    const hint = useBrevo
+      ? 'Check BREVO_API_KEY and that the MAIL_FROM address is a verified sender in Brevo.'
+      : 'Check SMTP_USER / SMTP_PASS in .env.';
+    console.error(`Could not send the email (${err.code || 'error'}: ${err.message}). ${hint}`);
     printCode(toEmail, code, purpose);
   }
 }
 
-module.exports = { sendOtpEmail, buildOtpEmail };
+module.exports = { sendOtpEmail, buildOtpEmail, senderFromEnv };

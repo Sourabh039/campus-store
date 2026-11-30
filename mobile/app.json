@@ -14,6 +14,7 @@
     },
     "android": {
       "package": "com.campusstore.app",
+      "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "backgroundColor": "#0B3D2E",
         "foregroundImage": "./assets/app-icon/android/adaptive-foreground.png",
@@ -53,6 +54,17 @@
           ]
         }
       ]
-    ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "e53c7984-ee5b-4c19-93d5-1df4fdabd67c"
+      }
+    },
+    "owner": "sourabh039"
   }
 }

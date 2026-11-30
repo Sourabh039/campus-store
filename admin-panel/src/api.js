@@ -27,9 +27,12 @@ export function getErrorMessage(err) {
   return 'Something went wrong. Please try again.';
 }
 
-// "/uploads/products/a.jpg" -> full address of the photo
+// Photo address: Cloudinary links are already full ("https://..."),
+// "/uploads/products/a.jpg" (local server) gets the server address in front.
 export function imageUrl(path) {
-  return path ? `${API_URL}${path}` : null;
+  if (!path) return null;
+  if (/^https?:\/\//.test(path)) return path;
+  return `${API_URL}${path}`;
 }
 
 // "2026-11-03T..." -> "3 Nov 2026"

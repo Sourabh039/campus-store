@@ -3,7 +3,7 @@
 const pool = require('../config/db');
 const { notify } = require('../utils/notify');
 const { disconnectUser } = require('../socket/io');
-const { removeProductImageFiles } = require('../middleware/upload');
+const { deleteImages } = require('../utils/storage');
 
 const PAGE_SIZE = 20;
 const PRODUCT_STATUSES = ['Active', 'Reserved', 'Sold', 'Hidden', 'Expired'];
@@ -151,7 +151,7 @@ async function deleteProduct(req, res, next) {
       [req.user.user_id, id]
     );
     await pool.query('DELETE FROM products WHERE product_id = ?', [id]); // photos, chats, wishlist go too (CASCADE)
-    removeProductImageFiles(images.map((img) => img.image_url));
+    deleteImages(images.map((img) => img.image_url));
 
     await notify(product.seller_id, 'listing_removed', `Your listing "${product.title}" was deleted by an admin. Reason: ${reason}.`);
     return res.json({ message: 'Listing deleted' });

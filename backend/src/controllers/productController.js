@@ -1,6 +1,6 @@
 // Product controller: the code for each /api/products/... request.
 const pool = require('../config/db');
-const { removeUploadedFiles, removeProductImageFiles } = require('../middleware/upload');
+const { storeImages, deleteImages, discardUploads } = require('../utils/storage');
 
 const CONDITIONS = ['New', 'Like new', 'Good', 'Fair'];
 const MAX_PRICE = 9999999; // fits DECIMAL(10,2) with room to spare
@@ -64,11 +64,12 @@ async function createProduct(req, res, next) {
 
   // Any "return" with an error below must also delete the photos multer saved.
   const fail = (status, message) => {
-    removeUploadedFiles(files);
+    discardUploads(files);
     return res.status(status).json({ message });
   };
 
   let connection;
+  let urls = null; // the stored photo links, once uploaded
   try {
     // 1. Check every field.
     const { error, values } = await readListingFields(req.body);
@@ -76,7 +77,10 @@ async function createProduct(req, res, next) {
     if (files.length === 0) return fail(400, 'Please add at least 1 photo');
     const { title, description, price, categoryId, categoryName, condition, isNegotiable } = values;
 
-    // 2. Save the product AND its photos together (a "transaction"):
+    // 2. Store the photos (Cloudinary, or uploads/ on the laptop). See utils/storage.js.
+    urls = await storeImages(files, 'products');
+
+    // 3. Save the product AND its photo links together (a "transaction"):
     //    if anything fails half way, nothing is saved.
     connection = await pool.getConnection();
     await connection.beginTransaction();
@@ -88,9 +92,9 @@ async function createProduct(req, res, next) {
     );
     const productId = result.insertId;
 
-    // The database stores only the web path; the file itself is in backend/uploads/products/.
-    const images = files.map((file, index) => ({
-      image_url: `/uploads/products/${file.filename}`,
+    // The database stores only the photo's link (not the photo itself).
+    const images = urls.map((url, index) => ({
+      image_url: url,
       sort_order: index, // first photo = cover photo
     }));
     for (const img of images) {
@@ -119,7 +123,9 @@ async function createProduct(req, res, next) {
     });
   } catch (err) {
     if (connection) await connection.rollback();
-    removeUploadedFiles(files);
+    // Nothing was saved: remove the photos again (stored ones, or multer's copies).
+    if (urls) deleteImages(urls);
+    else discardUploads(files);
     return next(err);
   } finally {
     if (connection) connection.release(); // give the connection back to the pool
@@ -359,11 +365,12 @@ async function updateStatus(req, res, next) {
 async function updateProduct(req, res, next) {
   const files = req.files || [];
   const fail = (status, message) => {
-    removeUploadedFiles(files);
+    discardUploads(files);
     return res.status(status).json({ message });
   };
 
   let connection;
+  let urls = null; // links of the NEW photos, once stored
   try {
     const found = await findOwnProduct(req.params.id, req.user);
     if (!found.product) return fail(found.status, found.message);
@@ -392,6 +399,9 @@ async function updateProduct(req, res, next) {
     if (total > MAX_PHOTOS) return fail(400, `You can have up to ${MAX_PHOTOS} photos`);
     const removed = existing.filter((img) => !keepIds.includes(img.image_id));
 
+    // Store the new photos first (Cloudinary, or uploads/ on the laptop).
+    urls = await storeImages(files, 'products');
+
     // Save everything together, or nothing.
     connection = await pool.getConnection();
     await connection.beginTransaction();
@@ -411,21 +421,22 @@ async function updateProduct(req, res, next) {
     for (const imgId of keepIds) {
       await connection.query('UPDATE product_images SET sort_order = ? WHERE image_id = ?', [order++, imgId]);
     }
-    for (const file of files) {
+    for (const url of urls) {
       await connection.query(
         'INSERT INTO product_images (product_id, image_url, sort_order) VALUES (?, ?, ?)',
-        [product.product_id, `/uploads/products/${file.filename}`, order++]
+        [product.product_id, url, order++]
       );
     }
     await connection.commit();
 
-    // Only after the database is saved: delete the removed photo files.
-    removeProductImageFiles(removed.map((img) => img.image_url));
+    // Only after the database is saved: delete the photos that were taken out.
+    deleteImages(removed.map((img) => img.image_url));
 
     return res.json({ message: 'Listing updated', product_id: product.product_id });
   } catch (err) {
     if (connection) await connection.rollback();
-    removeUploadedFiles(files);
+    if (urls) deleteImages(urls);
+    else discardUploads(files);
     return next(err);
   } finally {
     if (connection) connection.release();
@@ -449,7 +460,7 @@ async function deleteProduct(req, res, next) {
       product.product_id,
     ]);
     await pool.query('DELETE FROM products WHERE product_id = ?', [product.product_id]);
-    removeProductImageFiles(images.map((img) => img.image_url));
+    deleteImages(images.map((img) => img.image_url));
 
     return res.json({ message: 'Listing deleted' });
   } catch (err) {

@@ -92,6 +92,7 @@ Copy `backend/.env.example` to a new file `backend/.env` and fill it in:
 | `DB_PASSWORD` | your MySQL root password |
 | `JWT_SECRET` | any long random text |
 | `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | *optional* – a Gmail address and a Gmail **App password** to email the OTP codes (see the comments in `.env.example`). Leave `SMTP_USER` empty to print the codes in the terminal instead. |
+| `CLOUDINARY_URL` | *optional on your laptop, needed online* – stores photos on Cloudinary instead of `backend/uploads/`. Copy it from the Cloudinary dashboard (Settings → API Keys). Photos uploaded before it was set can be moved with `npm run photos:migrate` (add `-- --dry-run` to only list them). |
 
 Then:
 ```bash

@@ -67,8 +67,11 @@ export function sameDay(a, b) {
   return new Date(a).toDateString() === new Date(b).toDateString();
 }
 
-// The server sends photo paths like "/uploads/products/abc.jpg".
-// The phone needs the full address: "http://10.x.x.x:5000/uploads/products/abc.jpg".
+// Photos come in two kinds (see backend/src/utils/storage.js):
+//   "https://res.cloudinary.com/..."  -> already a full address (Cloudinary): use it as it is.
+//   "/uploads/products/abc.jpg"        -> on our server: add the server address in front.
 export function imageUrl(path) {
-  return path ? `${API_URL}${path}` : null;
+  if (!path) return null;
+  if (/^https?:\/\//.test(path)) return path;
+  return `${API_URL}${path}`;
 }
