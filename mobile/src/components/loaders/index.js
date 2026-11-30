@@ -1,4 +1,4 @@
-// Campus Store loaders (from docs/ui-design/campus-store-loaders) — import everything from here:
+// Campus Store loaders (adapted from the brand loader kit) — import everything from here:
 // import { FullScreenLoader, ChasingCs, LinkUpLoader, ProductGridSkeleton } from '../components/loaders';
 //
 // Changes made for this app:
