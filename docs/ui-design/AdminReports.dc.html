@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Campus Store Admin – Reports</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0B3D2E}a:hover{color:#06261C}
+</style>
+</helmet>
+<div style="min-height: 820px; box-sizing: border-box; background: #F7F5EE; font-family: 'Space Grotesk', system-ui, sans-serif; color: #10241C; display: flex; flex-wrap: wrap">
+  <aside style="flex: 1 1 220px; max-width: 100%; box-sizing: border-box; background: #0B3D2E; color: #E3EFE8; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+      <svg width="40" height="28" viewBox="15 29 90 62" role="img" aria-label="Campus Store"><path d="M63,43 A24,24 0 1 0 63,77" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/><path d="M57,43 A24,24 0 1 1 57,77" fill="none" stroke="#9BD41F" stroke-width="14" stroke-linecap="round"/></svg>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 19px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: #FFFFFF">campus<span style="font-weight: 500; color: #9BD41F">store</span></span>
+        <span style="font-size: 12px; color: #C9DCD1">Admin panel</span>
+      </div>
+    </div>
+    <nav aria-label="Admin" style="display: flex; flex-direction: column; gap: 4px">
+      <a href="#" style="height: 42px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; color: #E3EFE8; text-decoration: none; font-size: 14px; font-weight: 600">Dashboard</a>
+      <a href="#" aria-current="page" style="height: 42px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; background: #145C45; color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 700; box-shadow: inset 3px 0 0 #9BD41F">Reports<span style="min-width: 22px; height: 22px; border-radius: 11px; background: #9BD41F; color: #0B3D2E; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">4</span></a>
+      <a href="#" style="height: 42px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; color: #E3EFE8; text-decoration: none; font-size: 14px; font-weight: 600">Listings</a>
+      <a href="#" style="height: 42px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; color: #E3EFE8; text-decoration: none; font-size: 14px; font-weight: 600">Users</a>
+      <a href="#" style="height: 42px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; color: #E3EFE8; text-decoration: none; font-size: 14px; font-weight: 600">Categories</a>
+    </nav>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 3vw, 40px); display: flex; flex-direction: column; gap: 20px">
+    <header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h1 style="margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.4px">Reports</h1>
+        <p style="margin: 0; font-size: 14px; color: #4F5F57">4 open reports · 1 listing hidden automatically after 3 reports</p>
+      </div>
+      <div role="tablist" aria-label="Report status" style="display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: #E4E0D5">
+        <button role="tab" aria-selected="true" style="height: 36px; padding: 0 16px; border: 0; border-radius: 9px; background: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 700; color: #10241C">Open</button>
+        <button role="tab" aria-selected="false" style="height: 36px; padding: 0 16px; border: 0; border-radius: 9px; background: transparent; font-family: inherit; font-size: 13px; font-weight: 600; color: #33443B">Resolved</button>
+        <button role="tab" aria-selected="false" style="height: 36px; padding: 0 16px; border: 0; border-radius: 9px; background: transparent; font-family: inherit; font-size: 13px; font-weight: 600; color: #33443B">All</button>
+      </div>
+    </header>
+
+    <div style="background: #FFFFFF; border: 1px solid #E4E0D5; border-radius: 16px; overflow-x: auto">
+      <table style="width: 100%; min-width: 860px; border-collapse: collapse; font-size: 14px">
+        <thead>
+          <tr style="text-align: left; color: #4F5F57; font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px">
+            <th scope="col" style="padding: 14px 16px; font-weight: 700; border-bottom: 1px solid #E4E0D5">Reported</th>
+            <th scope="col" style="padding: 14px 16px; font-weight: 700; border-bottom: 1px solid #E4E0D5">Reason</th>
+            <th scope="col" style="padding: 14px 16px; font-weight: 700; border-bottom: 1px solid #E4E0D5">Reports</th>
+            <th scope="col" style="padding: 14px 16px; font-weight: 700; border-bottom: 1px solid #E4E0D5">Reported by</th>
+            <th scope="col" style="padding: 14px 16px; font-weight: 700; border-bottom: 1px solid #E4E0D5">Date</th>
+            <th scope="col" style="padding: 14px 16px; font-weight: 700; border-bottom: 1px solid #E4E0D5">Status</th>
+            <th scope="col" style="padding: 14px 16px; font-weight: 700; border-bottom: 1px solid #E4E0D5">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+            <tr>
+              <td style="padding: 14px 16px; border-bottom: 1px solid #EFEDE6">
+                <div style="display: flex; flex-direction: column; gap: 2px">
+                  <span style="font-weight: 700">{{r.target}}</span>
+                  <span style="font-size: 12px; color: #4F5F57">{{r.kind}}</span>
+                </div>
+              </td>
+              <td style="padding: 14px 16px; border-bottom: 1px solid #EFEDE6">{{r.reason}}</td>
+              <td style="padding: 14px 16px; border-bottom: 1px solid #EFEDE6; font-weight: 700">{{r.count}}</td>
+              <td style="padding: 14px 16px; border-bottom: 1px solid #EFEDE6">{{r.by}}</td>
+              <td style="padding: 14px 16px; border-bottom: 1px solid #EFEDE6; color: #4F5F57; white-space: nowrap">{{r.date}}</td>
+              <td style="padding: 14px 16px; border-bottom: 1px solid #EFEDE6">
+                <span style="font-size: 12px; font-weight: 700; color: {{r.statusFg}}; background: {{r.statusBg}}; border-radius: 8px; padding: 4px 8px; white-space: nowrap">{{r.status}}</span>
+              </td>
+              <td style="padding: 10px 16px; border-bottom: 1px solid #EFEDE6">
+                <div style="display: flex; gap: 6px; flex-wrap: nowrap">
+                  <button style="height: 34px; padding: 0 12px; border-radius: 9px; border: 1px solid #CFCABD; background: #FFFFFF; color: #10241C; font-family: inherit; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer">Dismiss</button>
+                  <button style="height: 34px; padding: 0 12px; border-radius: 9px; border: 0; background: {{accent}}; color: #FFFFFF; font-family: inherit; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer">{{r.action}}</button>
+                  <button style="height: 34px; padding: 0 12px; border-radius: 9px; border: 1px solid #E8A39B; background: #FFFFFF; color: #C0392B; font-family: inherit; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer">Block user</button>
+                </div>
+              </td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0B3D2E","options":["#0B3D2E","#145C45","#3F6B00","#10241C"]},"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const open = { status: 'Open', statusFg: '#92400E', statusBg: '#FEF3C7' };
+    const hidden = { status: 'Auto-hidden', statusFg: '#9B2C22', statusBg: '#FBE4E1' };
+    return {
+      accent: this.props.accent ?? '#0B3D2E',
+      rows: [
+        { target: 'Smartphone, sealed box', kind: 'Listing · seller Rahul T.', reason: 'Suspected fake', count: 3, by: 'Neha P. +2', date: '3 Nov 2026', action: 'Remove listing', ...hidden },
+        { target: 'Rahul T.', kind: 'User', reason: 'Abusive messages', count: 1, by: 'Riya S.', date: '2 Nov 2026', action: 'Warn user', ...open },
+        { target: 'Exam answer sheets', kind: 'Listing · seller Dev K.', reason: 'Prohibited item', count: 2, by: 'Kabir D. +1', date: '2 Nov 2026', action: 'Remove listing', ...open },
+        { target: '26-inch bicycle', kind: 'Listing · seller Arjun M.', reason: 'Spam / duplicate', count: 1, by: 'Sara K.', date: '1 Nov 2026', action: 'Remove listing', ...open }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

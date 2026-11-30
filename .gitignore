@@ -1,0 +1,33 @@
+# dependencies
+node_modules/
+
+# uploaded photos (test data, not code)
+backend/uploads/
+
+# secrets
+.env
+.env.local
+# Firebase service account key (for push notifications) - never commit it
+*firebase-adminsdk*.json
+service-account*.json
+
+# Expo / React Native
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
+mobile/ios/
+mobile/android/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Admin panel build output
+admin-panel/dist/
+
+# logs and OS files
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db

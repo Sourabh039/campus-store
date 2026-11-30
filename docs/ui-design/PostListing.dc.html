@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Campus Store – Post a listing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0B3D2E}a:hover{color:#06261C}
+input::placeholder,textarea::placeholder{color:#5E6D65}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #F7F5EE; font-family: 'Space Grotesk', system-ui, sans-serif; color: #10241C">
+  <header style="height: 64px; padding: 0 12px; display: flex; align-items: center; gap: 8px; background: #FFFFFF; border-bottom: 1px solid #E4E0D5">
+    <a href="Home.dc.html" aria-label="Close" style="width: 44px; height: 44px; border-radius: 22px; color: #10241C; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+    <h1 style="margin: 0; font-size: 18px; font-weight: 700">Sell an item</h1>
+  </header>
+
+  <form style="padding: 16px 20px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <span style="font-size: 13px; font-weight: 600">Photos</span>
+        <span style="font-size: 12px; color: #4F5F57">2 of 5 added</span>
+      </div>
+      <div style="display: flex; gap: 10px">
+        <button type="button" style="width: 84px; height: 84px; border-radius: 14px; border: 1.5px dashed {{accent}}; background: #FFFFFF; color: {{accent}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-family: inherit; font-size: 11px; font-weight: 700; cursor: pointer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Add photo</button>
+        <div style="width: 84px; height: 84px; border-radius: 14px; background: #E8F3D0; display: flex; align-items: center; justify-content: center; color: #4F5F57; font-size: 11px; font-weight: 600">Photo 1</div>
+        <div style="width: 84px; height: 84px; border-radius: 14px; background: #E8F3D0; display: flex; align-items: center; justify-content: center; color: #4F5F57; font-size: 11px; font-weight: 600">Photo 2</div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="title" style="font-size: 13px; font-weight: 600">Title</label>
+      <input id="title" placeholder="e.g. Scientific calculator" style="height: 46px; box-sizing: border-box; border: 1px solid #CFCABD; border-radius: 12px; padding: 0 14px; font-family: inherit; font-size: 14px; color: #10241C; background: #FFFFFF">
+    </div>
+
+    <div style="display: flex; gap: 12px; align-items: flex-end">
+      <div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+        <label for="price" style="font-size: 13px; font-weight: 600">Price</label>
+        <div style="height: 46px; box-sizing: border-box; border: 1px solid #CFCABD; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; padding: 0 14px; gap: 6px">
+          <span style="font-size: 15px; font-weight: 700; color: #4F5F57">₹</span>
+          <input id="price" inputmode="numeric" placeholder="0" style="flex: 1; min-width: 0; border: 0; outline: none; font-family: inherit; font-size: 14px; color: #10241C; background: transparent">
+        </div>
+      </div>
+      <label for="nego" style="height: 46px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; cursor: pointer">
+        <input id="nego" type="checkbox" checked style="width: 20px; height: 20px; accent-color: {{accent}}; margin: 0">Negotiable</label>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="category" style="font-size: 13px; font-weight: 600">Category</label>
+      <select id="category" style="height: 46px; box-sizing: border-box; border: 1px solid #CFCABD; border-radius: 12px; padding: 0 12px; font-family: inherit; font-size: 14px; color: #10241C; background: #FFFFFF">
+        <option>Electronics</option><option>Books</option><option>Cycles</option><option>Hostel</option><option>Lab gear</option><option>Other</option>
+      </select>
+    </div>
+
+    <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+      <legend style="font-size: 13px; font-weight: 600; padding: 0; margin-bottom: 6px">Condition</legend>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+        <label style="height: 40px; border-radius: 10px; border: 1px solid #CFCABD; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; cursor: pointer"><input type="radio" name="cond" style="position: absolute; opacity: 0">New</label>
+        <label style="height: 40px; border-radius: 10px; border: 1.5px solid {{accent}}; background: #EEF6D9; color: {{accent}}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; cursor: pointer"><input type="radio" name="cond" checked style="position: absolute; opacity: 0">Like new</label>
+        <label style="height: 40px; border-radius: 10px; border: 1px solid #CFCABD; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; cursor: pointer"><input type="radio" name="cond" style="position: absolute; opacity: 0">Good</label>
+        <label style="height: 40px; border-radius: 10px; border: 1px solid #CFCABD; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; cursor: pointer"><input type="radio" name="cond" style="position: absolute; opacity: 0">Fair</label>
+      </div>
+    </fieldset>
+
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <label for="desc" style="font-size: 13px; font-weight: 600">Description</label>
+      <textarea id="desc" placeholder="How old is it, any marks or missing parts?" style="height: 88px; box-sizing: border-box; border: 1px solid #CFCABD; border-radius: 12px; padding: 12px 14px; font-family: inherit; font-size: 14px; color: #10241C; background: #FFFFFF; resize: none"></textarea>
+    </div>
+  </form>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 12px 20px 20px; background: #FFFFFF; border-top: 1px solid #E4E0D5; display: flex; flex-direction: column; gap: 8px">
+    <a href="Home.dc.html" style="height: 52px; border-radius: 14px; background: {{accent}}; color: #FFFFFF; font-size: 16px; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center">Post listing</a>
+    <span style="font-size: 12px; color: #4F5F57; text-align: center">Your listing appears on the Home feed right away.</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0B3D2E","options":["#0B3D2E","#145C45","#3F6B00","#10241C"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#0B3D2E' };
+  }
+}
+</script>
+</body>
+</html>

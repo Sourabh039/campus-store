@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "Campus Store",
+    "slug": "campus-store",
+    "scheme": "campusstore",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/app-icon/icon-1024.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#F7F5EE",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.campusstore.app"
+    },
+    "android": {
+      "package": "com.campusstore.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B3D2E",
+        "foregroundImage": "./assets/app-icon/android/adaptive-foreground.png",
+        "backgroundImage": "./assets/app-icon/android/adaptive-background.png",
+        "monochromeImage": "./assets/app-icon/android/adaptive-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-secure-store",
+      [
+        "expo-notifications",
+        {
+          "color": "#0B3D2E",
+          "defaultChannel": "default"
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash/splash-icon.png",
+          "imageWidth": 200,
+          "backgroundColor": "#0B3D2E"
+        }
+      ],
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./assets/fonts/SpaceGrotesk-Bold.ttf",
+            "./assets/fonts/SpaceGrotesk-Medium.ttf",
+            "./assets/fonts/SpaceGrotesk-Regular.ttf"
+          ]
+        }
+      ]
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Campus Store – Home feed</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0F766E}a:hover{color:#115E59}
+input::placeholder{color:#64748B}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; background: #F6F7FB; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #0F172A">
+  <div style="padding: 20px 20px 0; display: flex; flex-direction: column; gap: 16px">
+    <header style="display: flex; align-items: center; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 13px; color: #475569">Your campus marketplace</span>
+        <span style="font-size: 22px; font-weight: 800; letter-spacing: -0.3px">Campus Store</span>
+      </div>
+      <button aria-label="Notifications" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #E2E8F0; background: #FFFFFF; color: #0F172A; display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+        <span style="position: absolute; top: 9px; right: 10px; width: 9px; height: 9px; border-radius: 5px; background: #DC2626; border: 2px solid #FFFFFF"></span>
+      </button>
+    </header>
+
+    <div style="display: flex; gap: 10px">
+      <label for="search" style="flex: 1; height: 48px; box-sizing: border-box; border: 1px solid #E2E8F0; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; gap: 10px; padding: 0 14px; color: #475569">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Search books, cycles, gadgets" aria-label="Search listings" style="flex: 1; min-width: 0; border: 0; outline: none; font-family: inherit; font-size: 14px; color: #0F172A; background: transparent">
+      </label>
+      <button aria-label="Filters" style="width: 48px; height: 48px; border-radius: 14px; border: 0; background: {{accent}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+      </button>
+    </div>
+
+    <div style="display: flex; gap: 8px; overflow: hidden">
+      <button style="height: 36px; padding: 0 16px; border-radius: 18px; border: 0; background: #0F172A; color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 600; white-space: nowrap">All</button>
+      <sc-for list="{{categories}}" as="c" hint-placeholder-count="5">
+        <button style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #E2E8F0; background: #FFFFFF; color: #0F172A; font-family: inherit; font-size: 13px; font-weight: 600; white-space: nowrap">{{c.name}}</button>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; align-items: baseline; justify-content: space-between">
+      <h2 style="margin: 0; font-size: 18px; font-weight: 700">Fresh listings</h2>
+      <button style="border: 0; background: none; font-family: inherit; font-size: 13px; font-weight: 600; color: #475569; padding: 8px 0">Newest first</button>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+      <sc-for list="{{items}}" as="p" hint-placeholder-count="4">
+        <a href="ProductDetail.dc.html" style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; overflow: hidden; text-decoration: none; color: #0F172A; display: flex; flex-direction: column">
+          <div style="height: 128px; background: {{p.tint}}; position: relative; display: flex; align-items: center; justify-content: center; color: #475569">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg>
+            <span style="position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 16px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #0F172A">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+            </span>
+            <span style="position: absolute; left: 8px; bottom: 8px; font-size: 11px; font-weight: 600; background: #FFFFFF; color: #0F172A; border-radius: 8px; padding: 3px 8px">{{p.condition}}</span>
+          </div>
+          <div style="padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 16px; font-weight: 800">{{p.price}}</span>
+            <span style="font-size: 13px; line-height: 1.35; height: 35px; overflow: hidden">{{p.title}}</span>
+            <span style="font-size: 12px; color: #475569">{{p.meta}}</span>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+
+  <nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 78px; box-sizing: border-box; background: #FFFFFF; border-top: 1px solid #E2E8F0; display: flex; justify-content: space-around; align-items: center; padding: 0 8px 10px">
+    <a href="Home.dc.html" style="min-width: 56px; padding: 6px 0; display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: {{accent}}; font-size: 11px; font-weight: 700">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="Profile.dc.html" style="min-width: 56px; padding: 6px 0; display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 600">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Wishlist</a>
+    <a href="PostListing.dc.html" aria-label="Sell an item" style="width: 52px; height: 52px; margin-top: -18px; border-radius: 26px; background: {{accent}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+    <a href="Chats.dc.html" style="min-width: 56px; padding: 6px 0; display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 600">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>Chats</a>
+    <a href="Profile.dc.html" style="min-width: 56px; padding: 6px 0; display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; color: #475569; font-size: 11px; font-weight: 600">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0F766E","options":["#0F766E","#4338CA","#B45309","#BE123C"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      accent: this.props.accent ?? '#0F766E',
+      categories: [{ name: 'Books' }, { name: 'Electronics' }, { name: 'Cycles' }, { name: 'Hostel' }, { name: 'Lab gear' }],
+      items: [
+        { title: 'Engineering Mathematics textbook', price: '₹350', condition: 'Good', meta: 'Books · 2h ago', tint: '#E0F2F1' },
+        { title: 'Scientific calculator', price: '₹650', condition: 'Like new', meta: 'Electronics · 3h ago', tint: '#E0E7FF' },
+        { title: '26-inch bicycle with lock', price: '₹3,200', condition: 'Fair', meta: 'Cycles · 5h ago', tint: '#FEF3C7' },
+        { title: 'LED study table lamp', price: '₹250', condition: 'Good', meta: 'Hostel · 1d ago', tint: '#FCE7F3' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
